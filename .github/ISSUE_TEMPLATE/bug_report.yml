@@ -1,0 +1,19 @@
+name: 🐛 问题反馈（Bug Report）
+description: 反馈在使用 SnapArea 时遇到的问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: macos
+    attributes:
+      label: macOS 版本与芯片
+      placeholder: 例如：macOS 15.2 (Apple Silicon M3)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      description: 请描述遇到了什么问题、是否已勾选「录屏与系统录音」权限。
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+name: ✨ 功能建议（Feature Request）
+description: 为 SnapArea 提出改进建议
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议内容
+      description: 希望增加或改进什么体验？（SnapArea 坚持极轻克制原则）
+    validations:
+      required: true

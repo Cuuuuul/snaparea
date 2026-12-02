@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0.78" cy="0.45" r="0.45">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="0.16" cy="0.22" r="0.38">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="380" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#glowCyan)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#glowBlue)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="378.5" rx="23.25" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Left: Brand Identity -->
+  <g transform="translate(68, 66)">
+    <!-- App Icon matching docs/icon.png -->
+    <g filter="url(#cardShadow)">
+      <rect x="0" y="0" width="76" height="76" rx="20" fill="#1E2530" stroke="#334155" stroke-width="1.5"/>
+      <!-- 4 cyan corners -->
+      <path d="M22 30 V22 H30" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M46 22 H54 V30" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 46 V54 H30" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 46 V54 H46" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="38" cy="38" r="4.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Badge -->
+    <g transform="translate(96, 8)">
+      <rect x="0" y="0" width="196" height="26" rx="13" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.35"/>
+      <circle cx="15" cy="13" r="4" fill="#38BDF8"/>
+      <text x="27" y="17.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#7DD3FC">macOS 13+ · 仅 300 KB</text>
+    </g>
+
+    <!-- Title -->
+    <text x="96" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="42" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">SnapArea</text>
+
+    <!-- Chinese Subtitle -->
+    <text x="2" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="24" font-weight="700" fill="#E2E8F0">极轻 macOS 菜单栏区域截图工具</text>
+
+    <!-- Description -->
+    <text x="2" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15.5" fill="#94A3B8">一键框选 → 立刻进剪贴板 + 桌面留档 · 7 天自动清理 · 纯离线零依赖</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 188)">
+      <rect x="0" y="0" width="128" height="36" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="64" y="23" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#7DD3FC">⌥⌘A 自定义热键</text>
+
+      <rect x="140" y="0" width="138" height="36" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="209" y="23" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#7DD3FC">松手即复制 ⌘V</text>
+
+      <rect x="290" y="0" width="144" height="36" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="362" y="23" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#7DD3FC">7 天自动清理桌面</text>
+    </g>
+
+    <text x="2" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#64748B">Pure Swift  ·  Cocoa + Carbon  ·  No Dock Icon  ·  MIT License</text>
+  </g>
+
+  <!-- Right: Visual Workflow Card -->
+  <g transform="translate(650, 52)" filter="url(#cardShadow)">
+    <!-- macOS Desktop Preview Frame -->
+    <rect x="0" y="0" width="486" height="276" rx="16" fill="#0B1220" stroke="#334155" stroke-width="1.4"/>
+    <!-- macOS Menubar -->
+    <rect x="0" y="0" width="486" height="30" rx="16" fill="#1E293B"/>
+    <rect x="0" y="16" width="486" height="14" fill="#1E293B"/>
+    <line x1="0" y1="30" x2="486" y2="30" stroke="#334155" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4.5" fill="#F87171"/>
+    <circle cx="32" cy="15" r="4.5" fill="#FBBF24"/>
+    <circle cx="46" cy="15" r="4.5" fill="#34D399"/>
+    <!-- Menubar Highlighted SnapArea Icon -->
+    <rect x="372" y="5" width="28" height="20" rx="5" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <path d="M380 11 V9 H383 M389 9 H392 V11 M380 19 V21 H383 M392 19 V21 H389" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="386" cy="15" r="1.8" fill="#FFFFFF"/>
+    <text x="412" y="19" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">19:15</text>
+
+    <!-- Selection Crosshair Box -->
+    <rect x="34" y="54" width="234" height="154" rx="8" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Corner handles -->
+    <rect x="30" y="50" width="8" height="8" rx="2" fill="#38BDF8"/>
+    <rect x="264" y="50" width="8" height="8" rx="2" fill="#38BDF8"/>
+    <rect x="30" y="204" width="8" height="8" rx="2" fill="#38BDF8"/>
+    <rect x="264" y="204" width="8" height="8" rx="2" fill="#38BDF8"/>
+    <!-- Inside selection content -->
+    <text x="151" y="122" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#E0F2FE">框选任意区域</text>
+    <text x="151" y="146" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#7DD3FC">1280 × 720 · PNG + TIFF</text>
+    <!-- Size Pill -->
+    <rect x="190" y="180" width="70" height="22" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="225" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">⌥⌘A</text>
+
+    <!-- Right Result Cards -->
+    <!-- Card 1: Clipboard -->
+    <g transform="translate(292, 54)">
+      <rect width="166" height="68" rx="12" fill="#1E293B" stroke="#334155"/>
+      <circle cx="24" cy="34" r="13" fill="#38BDF8" fill-opacity="0.18"/>
+      <text x="24" y="39" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" fill="#38BDF8">✓</text>
+      <text x="46" y="30" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">已写入剪贴板</text>
+      <text x="46" y="48" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#94A3B8">⌘V 直接粘贴发送</text>
+    </g>
+
+    <!-- Card 2: Auto-clean Desktop -->
+    <g transform="translate(292, 136)">
+      <rect width="166" height="72" rx="12" fill="#1E293B" stroke="#334155"/>
+      <circle cx="24" cy="36" r="13" fill="#34D399" fill-opacity="0.18"/>
+      <text x="24" y="41" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#34D399">7d</text>
+      <text x="46" y="31" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">桌面留档 · 7天清理</text>
+      <text x="46" y="50" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">~/Desktop/截图/</text>
+    </g>
+
+    <!-- Footer status bar -->
+    <text x="243" y="250" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#64748B">随手截一张 · 马上粘贴 · 桌面永不堆垃圾</text>
+  </g>
+</svg>
