@@ -26,10 +26,7 @@ if [ "$(sw_vers -productVersion | cut -d. -f1)" -lt 13 ]; then
   exit 1
 fi
 
-echo "1/4 去除下载隔离标记…"
-xattr -dr com.apple.quarantine "$APP_SRC" 2>/dev/null || true
-
-echo "2/4 安装到 $DEST…"
+echo "1/3 安装到 $DEST…"
 pkill -f "$DEST/Contents/MacOS/SnapArea" 2>/dev/null || true
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 mkdir -p "$HOME/Applications"
@@ -38,7 +35,7 @@ cp -R "$APP_SRC" "$DEST"
 xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
 xattr -cr "$DEST" 2>/dev/null || true
 
-echo "3/4 注册登录自启…"
+echo "2/3 注册登录自启…"
 mkdir -p "$HOME/Library/LaunchAgents"
 cat > "$PLIST" <<PLISTEOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -50,6 +47,7 @@ cat > "$PLIST" <<PLISTEOF
 	<key>ProgramArguments</key>
 	<array>
 		<string>$DEST/Contents/MacOS/SnapArea</string>
+		<string>--launch-agent</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
@@ -62,7 +60,7 @@ cat > "$PLIST" <<PLISTEOF
 PLISTEOF
 launchctl bootstrap "gui/$(id -u)" "$PLIST" 2>/dev/null || open "$DEST"
 
-echo "4/4 打开屏幕录制权限设置…"
+echo "3/3 打开屏幕录制权限设置…"
 sleep 1
 open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture" 2>/dev/null || true
 

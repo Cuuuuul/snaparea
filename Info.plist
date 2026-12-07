@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>区域截图</string>
 	<key>CFBundleExecutable</key>
 	<string>SnapArea</string>
 	<key>CFBundleIconFile</key>
@@ -14,14 +16,12 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>SnapArea</string>
-	<key>CFBundleDisplayName</key>
-	<string>区域截图</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.4</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>6</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>LSUIElement</key>

@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Self-test (Universal)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Release universal binary
+        run: ./build.sh
+
+      - name: Assert universal binary
+        run: |
+          BIN=build/SnapArea.app/Contents/MacOS/SnapArea
+          archs="$(lipo -archs "$BIN")"
+          echo "lipo -archs: $archs"
+          case "$archs" in *arm64*) ;; *) echo "missing arm64" >&2; exit 1 ;; esac
+          case "$archs" in *x86_64*) ;; *) echo "missing x86_64" >&2; exit 1 ;; esac
+
+      - name: Build Debug and run self-test
+        run: |
+          DEBUG=1 ./build.sh
+          build/SnapArea.app/Contents/MacOS/SnapArea --self-test
+
+  release:
+    name: Package & Publish DMG
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-14
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build universal DMG + sha256
+        run: ./make-dist.sh
+
+      - name: Show artifacts
+        run: |
+          ls -lh dist/
+          cat dist/SnapArea-*.dmg.sha256
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/SnapArea-*.dmg
+            dist/SnapArea-*.dmg.sha256
+          generate_release_notes: true

@@ -30,6 +30,7 @@ cat > "$PLIST" <<PLISTEOF
     <key>ProgramArguments</key>
     <array>
         <string>$DEST/Contents/MacOS/SnapArea</string>
+        <string>--launch-agent</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
